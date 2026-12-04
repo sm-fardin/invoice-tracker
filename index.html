@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice &amp; Order Tracker — BDT</title>
+<meta name="description" content="A simple invoice and order tracker for a small shop or freelancer. BDT, local storage, CSV export. A learning project by SM Fardin.">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6d7f5e">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+<header class="wrap">
+  <p class="eyebrow">Small business tool · Learning project</p>
+  <h1>Invoice &amp; order tracker</h1>
+  <p class="lede">Keep track of who owes you what, in taka. Everything is saved in your browser only — nothing is uploaded anywhere.</p>
+</header>
+
+<main class="wrap">
+  <section class="summary" aria-label="Totals">
+    <div><span>Total billed</span><strong id="total-billed">৳0.00</strong></div>
+    <div><span>Received</span><strong id="total-received">৳0.00</strong></div>
+    <div><span>Outstanding</span><strong id="total-outstanding">৳0.00</strong></div>
+    <div><span id="count">0 invoices</span></div>
+  </section>
+
+  <section class="card">
+    <h2>New invoice</h2>
+    <form id="invoice-form">
+      <label>Client <input id="client" required placeholder="e.g. Rahim Store"></label>
+      <label>Item / work <input id="item" required placeholder="e.g. 50 notebooks"></label>
+      <label>Qty <input id="qty" type="number" min="1" step="1" value="1" required></label>
+      <label>Unit price (BDT) <input id="price" type="number" min="0" step="0.01" placeholder="0.00" required></label>
+      <label>Date <input id="date" type="date"></label>
+      <label>Status
+        <select id="status">
+          <option>Unpaid</option>
+          <option>Paid</option>
+          <option>Overdue</option>
+        </select>
+      </label>
+      <button type="submit">Add invoice</button>
+      <p id="form-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Invoices</h2>
+    <div class="toolbar">
+      <label>Show
+        <select id="filter">
+          <option>All</option>
+          <option>Unpaid</option>
+          <option>Paid</option>
+          <option>Overdue</option>
+        </select>
+      </label>
+      <button id="export" type="button">Export CSV</button>
+      <button id="clear" type="button" class="danger">Delete all</button>
+    </div>
+    <p id="empty">No invoices yet — add your first one above.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Client</th><th>Item</th><th>Qty</th><th>Unit price</th><th>Total</th><th>Status</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Built by SM Fardin as a JavaScript learning project — <a href="https://fardin6490.github.io/sm_fardin/">portfolio</a>. Data stays in your browser (localStorage).</p>
+</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
