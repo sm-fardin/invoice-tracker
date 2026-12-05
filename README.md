@@ -2,7 +2,7 @@
 
 A simple invoice and order tracker for a small shop or freelancer, in taka. Add invoices, see what is billed, received and still outstanding, mark invoices paid, and export everything to CSV.
 
-Live site (GitHub Pages, once enabled): https://fardin6490.github.io/invoice-tracker/
+Live site (GitHub Pages, once enabled): https://sm-fardin.github.io/invoice-tracker/
 
 ## What it does
 
@@ -38,5 +38,5 @@ node tests/test-logic.js
 
 ## Find me
 
-- Portfolio: https://fardin6490.github.io/sm_fardin/
-- GitHub: https://github.com/Fardin6490
+- Portfolio: https://sm-fardin.github.io/sm_fardin/
+- GitHub: https://github.com/sm-fardin
